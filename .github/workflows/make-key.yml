@@ -1,0 +1,31 @@
+name: Make signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Create and encrypt key
+      env:
+        KEY_PASS: ${{ secrets.VOID_KEY_PASS }}
+      run: |
+        if [ -f void.jks.enc ]; then echo "Key already exists"; exit 1; fi
+        keytool -genkeypair -keystore void.jks -alias void -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KEY_PASS" -keypass "$KEY_PASS" -dname "CN=Void, O=Void Network, C=US"
+        openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in void.jks -out void.jks.enc -pass env:KEY_PASS
+        rm void.jks
+
+    - name: Commit encrypted key
+      run: |
+        git config user.name "github-actions"
+        git config user.email "actions@github.com"
+        git add void.jks.enc
+        git commit -m "Add encrypted signing key"
+        git push
