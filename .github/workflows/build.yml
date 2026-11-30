@@ -74,8 +74,13 @@ jobs:
         ./gradlew licenseFdroidReleaseReport
         ./gradlew assembleRelease -Pandroid.injected.signing.store.file=${{ github.workspace }}/void.jks -Pandroid.injected.signing.store.password=$KEY_PASS -Pandroid.injected.signing.key.alias=void -Pandroid.injected.signing.key.password=$KEY_PASS
 
+    - name: Rename APK to Void
+      run: |
+        cd ${{ github.workspace }}/V2rayNG/app/build/outputs/apk
+        for f in */release/*universal*.apk; do mv "$f" "$(dirname "$f")/Void.apk"; done
+
     - name: Upload universal APK
       uses: actions/upload-artifact@v7
       with:
-        name: universal-apk
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*universal*.apk
+        name: Void-apk
+        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/Void.apk
