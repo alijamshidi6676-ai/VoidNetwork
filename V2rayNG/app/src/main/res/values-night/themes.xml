@@ -6,6 +6,10 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/window_background_dark</item>
+        <item name="colorPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FFFFFFFF</item>
+        <item name="colorControlActivated">#FFFFFFFF</item>
     </style>
 
     <style name="AppThemeDayNight" parent="AppThemeBase" />
