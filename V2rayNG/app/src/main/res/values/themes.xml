@@ -7,17 +7,11 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/window_background_light</item>
+        <item name="colorPrimary">#FF000000</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF000000</item>
+        <item name="colorControlActivated">#FF000000</item>
     </style>
 
     <!-- API 27+ adds navigation bar icon appearance in the versioned base theme. -->
-    <style name="AppThemeBase" parent="AppThemeBaseCommon" />
-
-    <style name="AppThemeDayNight" parent="AppThemeBase" />
-
-    <style name="AppThemeDayNight.NoActionBar" parent="AppThemeBase" />
-
-    <style name="AppThemeDayNight.NoActionBar.Translucent" parent="AppThemeBase">
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowIsTranslucent">true</item>
-    </style>
-</resources>
+    <style name="
